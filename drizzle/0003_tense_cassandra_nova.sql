@@ -1,0 +1,1 @@
+ALTER TABLE `solicitudes` ADD `telefono` varchar(50);

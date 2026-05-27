@@ -1,0 +1,963 @@
+{
+  "version": "5",
+  "dialect": "mysql",
+  "id": "ebc66420-fb0e-49ab-b3d2-ebec31c2955f",
+  "prevId": "edb5a205-41df-4ab8-8d1c-16ae65c16a03",
+  "tables": {
+    "idiomas": {
+      "name": "idiomas",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "int",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "nombre_idioma": {
+          "name": "nombre_idioma",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "codigo_iso": {
+          "name": "codigo_iso",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "activo": {
+          "name": "activo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(now())"
+        }
+      },
+      "indexes": {
+        "idx_idioma_nombre": {
+          "name": "idx_idioma_nombre",
+          "columns": [
+            "nombre_idioma"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "idiomas_id": {
+          "name": "idiomas_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "integracion_pendiente_crm": {
+      "name": "integracion_pendiente_crm",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "int",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "id_solicitud": {
+          "name": "id_solicitud",
+          "type": "int",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "sistema_destino": {
+          "name": "sistema_destino",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'CRM_PRINCIPAL'"
+        },
+        "payload_json": {
+          "name": "payload_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "estado": {
+          "name": "estado",
+          "type": "enum('pendiente','procesado','error')",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'pendiente'"
+        },
+        "ultimo_error": {
+          "name": "ultimo_error",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "fecha_creacion": {
+          "name": "fecha_creacion",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(now())"
+        },
+        "fecha_actualizacion": {
+          "name": "fecha_actualizacion",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "onUpdate": true,
+          "default": "(now())"
+        }
+      },
+      "indexes": {
+        "idx_crm_solicitud": {
+          "name": "idx_crm_solicitud",
+          "columns": [
+            "id_solicitud"
+          ],
+          "isUnique": false
+        },
+        "idx_crm_estado": {
+          "name": "idx_crm_estado",
+          "columns": [
+            "estado"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "integracion_pendiente_crm_id_solicitud_solicitudes_id_fk": {
+          "name": "integracion_pendiente_crm_id_solicitud_solicitudes_id_fk",
+          "tableFrom": "integracion_pendiente_crm",
+          "tableTo": "solicitudes",
+          "columnsFrom": [
+            "id_solicitud"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "integracion_pendiente_crm_id": {
+          "name": "integracion_pendiente_crm_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "perfil_oferta_idioma": {
+      "name": "perfil_oferta_idioma",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "int",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "id_perfil_oferta": {
+          "name": "id_perfil_oferta",
+          "type": "int",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "id_idioma": {
+          "name": "id_idioma",
+          "type": "int",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nivel_requerido_idioma": {
+          "name": "nivel_requerido_idioma",
+          "type": "enum('basico','intermedio','avanzado','nativo')",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'intermedio'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(now())"
+        }
+      },
+      "indexes": {
+        "idx_perfil_idioma_unique": {
+          "name": "idx_perfil_idioma_unique",
+          "columns": [
+            "id_perfil_oferta",
+            "id_idioma"
+          ],
+          "isUnique": true
+        },
+        "idx_perfil_idioma_perfil": {
+          "name": "idx_perfil_idioma_perfil",
+          "columns": [
+            "id_perfil_oferta"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "perfil_oferta_idioma_id_perfil_oferta_perfiles_oferta_id_fk": {
+          "name": "perfil_oferta_idioma_id_perfil_oferta_perfiles_oferta_id_fk",
+          "tableFrom": "perfil_oferta_idioma",
+          "tableTo": "perfiles_oferta",
+          "columnsFrom": [
+            "id_perfil_oferta"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "perfil_oferta_idioma_id_idioma_idiomas_id_fk": {
+          "name": "perfil_oferta_idioma_id_idioma_idiomas_id_fk",
+          "tableFrom": "perfil_oferta_idioma",
+          "tableTo": "idiomas",
+          "columnsFrom": [
+            "id_idioma"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "perfil_oferta_idioma_id": {
+          "name": "perfil_oferta_idioma_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "perfil_oferta_skill": {
+      "name": "perfil_oferta_skill",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "int",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "id_perfil_oferta": {
+          "name": "id_perfil_oferta",
+          "type": "int",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "id_skill": {
+          "name": "id_skill",
+          "type": "int",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nivel_requerido": {
+          "name": "nivel_requerido",
+          "type": "enum('basico','medio','avanzado','experto')",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'medio'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(now())"
+        }
+      },
+      "indexes": {
+        "idx_perfil_skill_unique": {
+          "name": "idx_perfil_skill_unique",
+          "columns": [
+            "id_perfil_oferta",
+            "id_skill"
+          ],
+          "isUnique": true
+        },
+        "idx_perfil_skill_perfil": {
+          "name": "idx_perfil_skill_perfil",
+          "columns": [
+            "id_perfil_oferta"
+          ],
+          "isUnique": false
+        },
+        "idx_perfil_skill_skill": {
+          "name": "idx_perfil_skill_skill",
+          "columns": [
+            "id_skill"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "perfil_oferta_skill_id_perfil_oferta_perfiles_oferta_id_fk": {
+          "name": "perfil_oferta_skill_id_perfil_oferta_perfiles_oferta_id_fk",
+          "tableFrom": "perfil_oferta_skill",
+          "tableTo": "perfiles_oferta",
+          "columnsFrom": [
+            "id_perfil_oferta"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "perfil_oferta_skill_id_skill_skills_id_fk": {
+          "name": "perfil_oferta_skill_id_skill_skills_id_fk",
+          "tableFrom": "perfil_oferta_skill",
+          "tableTo": "skills",
+          "columnsFrom": [
+            "id_skill"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "perfil_oferta_skill_id": {
+          "name": "perfil_oferta_skill_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "perfiles_oferta": {
+      "name": "perfiles_oferta",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "int",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "nombre_perfil": {
+          "name": "nombre_perfil",
+          "type": "varchar(200)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tipo_rol": {
+          "name": "tipo_rol",
+          "type": "enum('Developer','Arquitecto','Ingeniero de Software','Ingeniero DevOps','AI Developer','Data Scientist','Analista')",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "seniority": {
+          "name": "seniority",
+          "type": "enum('Jr','Semi Sr','Sr','Lead')",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "descripcion_comercial": {
+          "name": "descripcion_comercial",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "modalidad": {
+          "name": "modalidad",
+          "type": "enum('remoto','hibrido','presencial')",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tipo_contrato": {
+          "name": "tipo_contrato",
+          "type": "enum('staffing_dedicado','proyecto','outsourcing')",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'staffing_dedicado'"
+        },
+        "tarifa_uf_min": {
+          "name": "tarifa_uf_min",
+          "type": "decimal(8,2)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tarifa_uf_max": {
+          "name": "tarifa_uf_max",
+          "type": "decimal(8,2)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tiempo_onboarding_dias": {
+          "name": "tiempo_onboarding_dias",
+          "type": "int",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 2
+        },
+        "industrias_objetivo": {
+          "name": "industrias_objetivo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "estado_publicacion": {
+          "name": "estado_publicacion",
+          "type": "enum('activo','oculto','borrador')",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'borrador'"
+        },
+        "external_id": {
+          "name": "external_id",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "origen_ingesta": {
+          "name": "origen_ingesta",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false,
+          "default": "'admin_ui'"
+        },
+        "usuario_modificacion": {
+          "name": "usuario_modificacion",
+          "type": "varchar(200)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(now())"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "onUpdate": true,
+          "default": "(now())"
+        }
+      },
+      "indexes": {
+        "idx_perfil_tipo_rol": {
+          "name": "idx_perfil_tipo_rol",
+          "columns": [
+            "tipo_rol"
+          ],
+          "isUnique": false
+        },
+        "idx_perfil_seniority": {
+          "name": "idx_perfil_seniority",
+          "columns": [
+            "seniority"
+          ],
+          "isUnique": false
+        },
+        "idx_perfil_modalidad": {
+          "name": "idx_perfil_modalidad",
+          "columns": [
+            "modalidad"
+          ],
+          "isUnique": false
+        },
+        "idx_perfil_estado": {
+          "name": "idx_perfil_estado",
+          "columns": [
+            "estado_publicacion"
+          ],
+          "isUnique": false
+        },
+        "idx_perfil_tarifa_min": {
+          "name": "idx_perfil_tarifa_min",
+          "columns": [
+            "tarifa_uf_min"
+          ],
+          "isUnique": false
+        },
+        "idx_perfil_tarifa_max": {
+          "name": "idx_perfil_tarifa_max",
+          "columns": [
+            "tarifa_uf_max"
+          ],
+          "isUnique": false
+        },
+        "idx_perfil_external_id": {
+          "name": "idx_perfil_external_id",
+          "columns": [
+            "external_id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "perfiles_oferta_id": {
+          "name": "perfiles_oferta_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "skills": {
+      "name": "skills",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "int",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "nombre_skill": {
+          "name": "nombre_skill",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "categoria": {
+          "name": "categoria",
+          "type": "enum('backend','frontend','data','cloud','devops','qa','gestion','ia','mobile','seguridad','otro')",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'otro'"
+        },
+        "activo": {
+          "name": "activo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(now())"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "onUpdate": true,
+          "default": "(now())"
+        }
+      },
+      "indexes": {
+        "idx_skill_nombre": {
+          "name": "idx_skill_nombre",
+          "columns": [
+            "nombre_skill"
+          ],
+          "isUnique": true
+        },
+        "idx_skill_categoria": {
+          "name": "idx_skill_categoria",
+          "columns": [
+            "categoria"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "skills_id": {
+          "name": "skills_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "solicitud_items": {
+      "name": "solicitud_items",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "int",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "id_solicitud": {
+          "name": "id_solicitud",
+          "type": "int",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "id_perfil_oferta": {
+          "name": "id_perfil_oferta",
+          "type": "int",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "duracion_meses": {
+          "name": "duracion_meses",
+          "type": "int",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 1
+        },
+        "tarifa_uf_aplicada": {
+          "name": "tarifa_uf_aplicada",
+          "type": "decimal(8,2)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "descuento_pct": {
+          "name": "descuento_pct",
+          "type": "decimal(5,2)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false,
+          "default": "'0'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(now())"
+        }
+      },
+      "indexes": {
+        "idx_solicitud_item_solicitud": {
+          "name": "idx_solicitud_item_solicitud",
+          "columns": [
+            "id_solicitud"
+          ],
+          "isUnique": false
+        },
+        "idx_solicitud_item_perfil": {
+          "name": "idx_solicitud_item_perfil",
+          "columns": [
+            "id_perfil_oferta"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "solicitud_items_id_solicitud_solicitudes_id_fk": {
+          "name": "solicitud_items_id_solicitud_solicitudes_id_fk",
+          "tableFrom": "solicitud_items",
+          "tableTo": "solicitudes",
+          "columnsFrom": [
+            "id_solicitud"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "solicitud_items_id_perfil_oferta_perfiles_oferta_id_fk": {
+          "name": "solicitud_items_id_perfil_oferta_perfiles_oferta_id_fk",
+          "tableFrom": "solicitud_items",
+          "tableTo": "perfiles_oferta",
+          "columnsFrom": [
+            "id_perfil_oferta"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "solicitud_items_id": {
+          "name": "solicitud_items_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "solicitudes": {
+      "name": "solicitudes",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "int",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "descripcion_proyecto": {
+          "name": "descripcion_proyecto",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "email_contacto": {
+          "name": "email_contacto",
+          "type": "varchar(320)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "nombre_contacto": {
+          "name": "nombre_contacto",
+          "type": "varchar(200)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "empresa": {
+          "name": "empresa",
+          "type": "varchar(200)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "telefono": {
+          "name": "telefono",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "estado": {
+          "name": "estado",
+          "type": "enum('pendiente','en_proceso','confirmada','cancelada')",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'pendiente'"
+        },
+        "email_notificacion_enviado": {
+          "name": "email_notificacion_enviado",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(now())"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "onUpdate": true,
+          "default": "(now())"
+        }
+      },
+      "indexes": {
+        "idx_solicitud_estado": {
+          "name": "idx_solicitud_estado",
+          "columns": [
+            "estado"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "solicitudes_id": {
+          "name": "solicitudes_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "users": {
+      "name": "users",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "int",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "openId": {
+          "name": "openId",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "email": {
+          "name": "email",
+          "type": "varchar(320)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "loginMethod": {
+          "name": "loginMethod",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "role": {
+          "name": "role",
+          "type": "enum('user','admin')",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'user'"
+        },
+        "createdAt": {
+          "name": "createdAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(now())"
+        },
+        "updatedAt": {
+          "name": "updatedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "onUpdate": true,
+          "default": "(now())"
+        },
+        "lastSignedIn": {
+          "name": "lastSignedIn",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(now())"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "users_id": {
+          "name": "users_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "users_openId_unique": {
+          "name": "users_openId_unique",
+          "columns": [
+            "openId"
+          ]
+        }
+      },
+      "checkConstraint": {}
+    }
+  },
+  "views": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "tables": {},
+    "indexes": {}
+  }
+}

@@ -1,0 +1,15 @@
+# Manus platform internals
+.manus-logs/
+.project-config.json
+references/
+
+# Development
+*.test.ts
+vitest.config.ts
+
+# Scripts de seed (solo para desarrollo local)
+scripts/
+
+# Documentación interna
+ideas.md
+todo.md

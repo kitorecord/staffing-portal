@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1772036904233,
+      "tag": "0000_supreme_micromax",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1772037034140,
+      "tag": "0001_amused_leopardon",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1772150668747,
+      "tag": "0002_natural_ted_forrester",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1772151376360,
+      "tag": "0003_tense_cassandra_nova",
+      "breakpoints": true
+    }
+  ]
+}
